@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Mahdie Ehsan · Product Designer</title>
-<script>try{var t=localStorage.getItem("me-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t=null;try{t=localStorage.getItem("me-theme-warm")}catch(e){}document.documentElement.setAttribute("data-theme",(t==="dark"||t==="light")?t:"dark")})()</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230D6A5B%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial,sans-serif%22 font-size=%2226%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3EME%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Mahdie Ehsan · Product Designer">
 <meta property="og:description" content="Product Designer for data-heavy B2B software: integrations, complex tables and AI features.">
@@ -18,18 +18,19 @@
 <meta name="description" content="Mahdie Ehsan, Product Designer for data-heavy B2B software: integrations, complex tables and AI features.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Playfair+Display:ital,wght@1,600&display=swap">
 <style>
 /* Layout: one calm reading column (max 72rem) with wide bands; work shown as status-labelled cards, Nobaan told as a decision record (ideal → constraint → shipped). */
 :root {
-  --bg: #F5F7F4;
-  --surface: #FFFFFF;
-  --ink: #1C2321;
-  --muted: #56625D;
-  --line: #D9E0DB;
-  --accent: #0D6A5B;
-  --accent-soft: #E1EFEA;
-  --marker: #FFD9A6;
+  --bg: #F6F1EA;
+  --surface: #FFFCF8;
+  --ink: #2A201B;
+  --muted: #6A5B51;
+  --line: #E4D9CD;
+  --accent: #74483A;
+  --accent-soft: #F2E6DD;
+  --marker: #EDCBB8;
+  --paper: url(images/paper.jpg);
   --shipped: #1D7A3E;
   --shipped-bg: #E2F3E7;
   --progress: #8E5A00;
@@ -37,7 +38,8 @@
   --proposal: #5546B0;
   --proposal-bg: #ECE9FA;
   --tbc: #B4471F;
-  --slot: #ECEFEB;
+  --slot: #EFE7DE;
+  --font-italic: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -45,18 +47,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111614; --surface: #19201D; --ink: #E8EEEA; --muted: #9AA8A1; --line: #2B3531;
-    --accent: #5EC8AF; --accent-soft: #1C302A; --marker: #6A4A20;
+    --bg: #19140F; --surface: #221B16; --ink: #F1E8E0; --muted: #B5A598; --line: #3A2F27;
+    --accent: #E0AE97; --accent-soft: #33261F; --marker: #6B4433; --paper: none;
     --shipped: #7FD69A; --shipped-bg: #1B3123; --progress: #F0BE6A; --progress-bg: #3A2C13;
-    --proposal: #B3A8FF; --proposal-bg: #272245; --tbc: #FF9A6E; --slot: #202825;
+    --proposal: #B3A8FF; --proposal-bg: #272245; --tbc: #FF9A6E; --slot: #2A221C;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111614; --surface: #19201D; --ink: #E8EEEA; --muted: #9AA8A1; --line: #2B3531;
-  --accent: #5EC8AF; --accent-soft: #1C302A; --marker: #6A4A20;
+  --bg: #19140F; --surface: #221B16; --ink: #F1E8E0; --muted: #B5A598; --line: #3A2F27;
+  --accent: #E0AE97; --accent-soft: #33261F; --marker: #6B4433; --paper: none;
   --shipped: #7FD69A; --shipped-bg: #1B3123; --progress: #F0BE6A; --progress-bg: #3A2C13;
-  --proposal: #B3A8FF; --proposal-bg: #272245; --tbc: #FF9A6E; --slot: #202825;
+  --proposal: #B3A8FF; --proposal-bg: #272245; --tbc: #FF9A6E; --slot: #2A221C;
   color-scheme: dark;
 }
 
@@ -94,6 +96,46 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .public .draft-only { display: none; }
 
 /* Header */
+.site-head .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 20px; }
+.brand { font-family: var(--font-display); font-weight: 650; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+.head-actions { display: flex; align-items: center; gap: 20px; }
+nav ul { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+.menu-btn { display: none; width: 38px; height: 38px; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; padding: 0; }
+.menu-btn .bars { display: grid; gap: 4px; width: 16px; }
+.menu-btn .bars span { display: block; height: 1.6px; border-radius: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+.menu-btn[aria-expanded="true"] .bars span:nth-child(1) { transform: translateY(5.6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .bars span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] .bars span:nth-child(3) { transform: translateY(-5.6px) rotate(-45deg); }
+@media (max-width: 759px) {
+  .site-head { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .site-head .wrap { flex-wrap: nowrap; padding-block: 12px; position: relative; }
+  .head-actions { gap: 10px; }
+  .menu-btn { display: grid; }
+  #site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px -24px rgba(0,0,0,.45); padding: 8px max(20px, env(safe-area-inset-left, 0px)) 16px; }
+  #site-nav.open { display: block; }
+  #site-nav ul { display: grid; gap: 0; font-size: 1.05rem; }
+  #site-nav li + li { border-top: 1px solid var(--line); }
+  #site-nav a { display: block; padding: 14px 0; color: var(--ink); }
+  main section[id] { scroll-margin-top: 64px; }
+}
+@media (max-width: 639px) {
+  .about-text { justify-items: center; text-align: center; margin-inline: auto; }
+}
+
+/* Hero */
+.hero { background: var(--bg) var(--paper) center / cover; border-bottom: 1px solid var(--line); }
+.hero h1 .mark { font-family: var(--font-italic); font-style: italic; font-weight: 600; letter-spacing: -0.01em; }
+.who { display: flex; align-items: center; gap: 12px; }
+.who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--surface); box-shadow: 0 6px 18px -10px rgba(60, 35, 25, 0.6); }
+.timeline { align-content: start; }
+@media (min-width: 640px) {
+  .about-text { grid-template-columns: minmax(0, 210px) minmax(0, 1fr); column-gap: 32px; align-content: start; }
+  .about-text > * { grid-column: 2; }
+  .about-text > .about-photo { grid-column: 1; grid-row: 1 / span 4; align-self: stretch; height: 100%; min-height: 280px; aspect-ratio: auto; object-position: 50% 22%; }
+}
+.about-photo { width: 100%; max-width: 300px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; box-shadow: 0 24px 48px -30px rgba(60, 35, 25, 0.55); }
 .theme-toggle { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; padding: 0; }
 .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
 .theme-toggle svg { width: 18px; height: 18px; }
@@ -101,13 +143,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
 nav ul { align-items: center; }
-.site-head .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 20px; }
-.brand { font-family: var(--font-display); font-weight: 650; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
-nav ul { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
-nav a { color: var(--muted); text-decoration: none; }
-nav a:hover { color: var(--ink); }
-
-/* Hero */
 .hero .wrap { display: grid; gap: 40px; padding-block: 40px 72px; align-items: center; }
 @media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.15fr 1fr; padding-block: 56px 88px; } }
 .hero-text { display: grid; gap: 20px; min-width: 0; }
@@ -264,16 +299,19 @@ footer .wrap { padding-block: 28px; color: var(--muted); font-size: 0.85rem; bor
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="#top">Mahdie Ehsan</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#nobaan">Nobaan case study</a></li>
-        <li><a href="#approach">How I work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button></li>
-      </ul>
-    </nav>
+    <div class="head-actions">
+      <nav id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#nobaan">Nobaan case study</a></li>
+          <li><a href="#approach">How I work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div>
   </div>
 </header>
 
@@ -281,7 +319,7 @@ footer .wrap { padding-block: 28px; color: var(--muted); font-size: 0.85rem; bor
   <div class="hero">
     <div class="wrap">
       <div class="hero-text">
-        <span class="eyebrow">Product Designer</span>
+        <div class="who"><img src="images/me-avatar.jpg" alt="Mahdie Ehsan" width="64" height="64"><span class="eyebrow">Mahdie Ehsan · Product Designer</span></div>
         <h1>I design software people have to <span class="mark">trust</span>.</h1>
         <p class="role">Business data that has to sync correctly, medical appointments people rely on, and AI answers that have to come from real data. I work on <strong>data-heavy B2B software</strong>: integrations, complex tables and AI features.</p>
         <div class="hero-links">
@@ -553,6 +591,7 @@ footer .wrap { padding-block: 28px; color: var(--muted); font-size: 0.85rem; bor
   <section id="about" class="band">
     <div class="wrap about">
       <div class="about-text">
+        <img class="about-photo" src="images/me-portrait.jpg" alt="Portrait of Mahdie Ehsan in a brown leather jacket, smiling" loading="lazy">
         <span class="eyebrow">About</span>
         <h2>From words to interfaces</h2>
         <p>I studied literature and started my career in graphic design. I still care a lot about words. A wrong label can make a whole system harder to trust.</p>
@@ -635,8 +674,25 @@ footer .wrap { padding-block: 28px; color: var(--muted); font-size: 0.85rem; bor
     btn.addEventListener('click', function () {
       var next = current() === 'dark' ? 'light' : 'dark';
       apply(next);
-      try { localStorage.setItem('me-theme', next); } catch (e) {}
+      try { localStorage.setItem('me-theme-warm', next); } catch (e) {}
     });
+  })();
+</script>
+
+<script>
+  (function () {
+    var btn = document.getElementById('menu-btn'), nav = document.getElementById('site-nav');
+    if (!btn || !nav) return;
+    function set(open) {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 760) set(false); });
   })();
 </script>
 </body>
