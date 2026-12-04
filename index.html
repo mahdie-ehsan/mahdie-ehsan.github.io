@@ -121,7 +121,7 @@ nav a:hover { color: var(--ink); }
   main section[id] { scroll-margin-top: 64px; }
 }
 @media (max-width: 639px) {
-  .about-text { grid-template-columns: 112px minmax(0, 1fr); column-gap: 18px; align-items: center; }
+  .about-text { grid-template-columns: clamp(120px, 38vw, 160px) minmax(0, 1fr); column-gap: 18px; align-items: center; }
   .about-text > * { grid-column: 1 / -1; }
   .about-text > .about-photo { grid-column: 1; grid-row: 1 / span 2; max-width: none; border-radius: 14px; align-self: center; }
   .about-text > .eyebrow { grid-column: 2; grid-row: 1; align-self: end; }
