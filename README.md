@@ -1,2 +1,2 @@
 # mahdie-ehsan.github.io
-Portfolio of Mahdieh Ehsan, Product Designer
+Portfolio of Mahdie Ehsan, Product Designer
