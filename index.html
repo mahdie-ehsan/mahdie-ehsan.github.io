@@ -254,8 +254,7 @@ section { padding-block: 72px; }
   .cmp tr { display: block; padding: 14px 16px; border-bottom: 1px solid var(--line); }
   .cmp tbody tr:last-child { border-bottom: 0; }
   .cmp td { display: block; padding: 3px 0; border: 0; }
-  .cmp td.no::before { content: "Rejected: "; }
-  .cmp td:last-child::before { content: "Why: "; color: var(--muted); }
+  .cmp td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
 }
 .case-block .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .tags li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; background: var(--surface); }
@@ -683,13 +682,26 @@ nav a.is-current { color: var(--ink); }
         <span class="eyebrow">The problem</span>
         <h3>The first chat hid the data people were asking about</h3>
         <p>The redesign started from a review of the first version of the chat. Each finding became a requirement:</p>
-        <ul>
-          <li><strong>The chat covered the whole page.</strong> The trial or variety in question disappeared behind it.</li>
-          <li><strong>Sessions ended after 7 minutes of inactivity.</strong> After that, people had to refresh and start a new conversation.</li>
-          <li><strong>Nothing showed which data the AI used.</strong> Answers couldn't be checked, so they couldn't be trusted.</li>
-          <li><strong>Generated reports had nowhere to live.</strong> There was no way to review or reopen them.</li>
-        </ul>
       </div>
+
+      <div class="case-block" style="max-width:none">
+        <div class="cmp-wrap">
+          <table class="cmp">
+            <thead><tr><th>First version</th><th>Redesign</th></tr></thead>
+            <tbody>
+              <tr><td>The chat covered the whole page, so the trial in question disappeared behind it</td><td data-label="Now">The assistant opens as a panel beside the page</td></tr>
+              <tr><td>Sessions ended after 7 minutes of inactivity, and people had to refresh</td><td data-label="Now">No timeout. Chats stay until someone deletes them</td></tr>
+              <tr><td>Nothing showed which data the AI used, so answers couldn't be checked</td><td data-label="Now">Every answer lists the steps it took and the data it read</td></tr>
+              <tr><td>History was a small dropdown above the message box</td><td data-label="Now">A full-height history view with search</td></tr>
+              <tr><td>A green "New Session" button competed with Send</td><td data-label="Now">New chat moved to the header. Send is the only main action at the bottom</td></tr>
+              <tr><td>Answers had unlabeled icons ($, &lt;&gt;, a table)</td><td data-label="Now">Only Copy and Regenerate, each with a tooltip</td></tr>
+              <tr><td>Generated reports had nowhere to live</td><td data-label="Now">File cards with a preview next to the chat</td></tr>
+              <tr><td>Two names: "PlantInput AI" and "SeedSoft Assistant"</td><td data-label="Now">One name: SeedSoft Assistant</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>What the first version got right stayed: the AI button in the app bar, history grouped by date, and the "Ask AI about your data" empty state.</p>
+</div>
 
       <div class="case-block">
         <span class="eyebrow">Principles</span>
@@ -725,10 +737,9 @@ nav a.is-current { color: var(--ink); }
           <table class="cmp">
             <thead><tr><th>Decision</th><th>Rejected</th><th>Why</th></tr></thead>
             <tbody>
-              <tr><td>Panel beside the page; the main menu shrinks to icons</td><td class="no">A floating panel docked on the right</td><td>The page is never covered, and the assistant reads as part of SeedSoft</td></tr>
-              <tr><td>History as a full-height view with search</td><td class="no">A small pop-up limited to 8 chats</td><td>Unlimited, searchable, and the page stays visible</td></tr>
-              <tr><td>No session timeout</td><td class="no">The 7-minute timeout of the first version</td><td>No lost work</td></tr>
-              <tr><td>Regenerate only on the latest answer</td><td class="no">Regenerate on any answer</td><td>Older answers stay a stable record</td></tr>
+              <tr><td>Panel beside the page; the main menu shrinks to icons</td><td class="no" data-label="Rejected">A floating panel docked on the right</td><td data-label="Why">The page is never covered, and the assistant reads as part of SeedSoft</td></tr>
+              <tr><td>History as a full-height view with search</td><td class="no" data-label="Rejected">A small pop-up limited to 8 chats</td><td data-label="Why">Unlimited, searchable, and the page stays visible</td></tr>
+              <tr><td>Regenerate only on the latest answer</td><td class="no" data-label="Rejected">Regenerate on any answer</td><td data-label="Why">Older answers stay a stable record</td></tr>
             </tbody>
           </table>
         </div>
@@ -741,7 +752,7 @@ nav a.is-current { color: var(--ink); }
         <ul>
           <li>No suggested prompts yet. The empty state simply invites people to ask about their data.</li>
           <li>Generated files can be viewed and downloaded, but not renamed or edited.</li>
-          <li>Sharing is a read-only internal link for colleagues. No public links.</li>
+          <li>Sharing is a read-only internal link for signed-in colleagues, and their access rules still apply. No public links.</li>
           <li>Image results only get "Add to chat". I stopped improving that feature and kept it for later versions.</li>
           <li>Chats from the earlier version stay available to read, marked as view-only.</li>
         </ul>
@@ -750,13 +761,26 @@ nav a.is-current { color: var(--ink); }
       <div class="case-block">
         <span class="eyebrow">Edge cases</span>
         <h3>Designing for a slow connection</h3>
-        <p>The assistant usually connects in 3 to 4 seconds and times out after 15. People can still type right away: a message sent while connecting is queued and marked "Sending when ready". If the connection fails, the message stays queued, the chat offers Retry, and the message is sent automatically once the connection is back. A question is never lost.</p>
+        <p>The assistant usually connects in 3 to 4 seconds and times out after 15. People can still type right away: a message sent while connecting is queued and marked "Sending when ready".</p>
+        <p>The first decision for a failed connection was to return the message to the message box, marked "Not sent". I changed it: now the message stays queued, the chat offers Retry, and the message is sent automatically once the connection is back. Nobody has to send it again.</p>
       </div>
 
       <figure class="shot">
         <a href="images/ai-connection.jpg" target="_blank" rel="noopener"><picture><source media="(max-width: 639px)" srcset="images/ai-connection-tall.jpg"><img src="images/ai-connection.jpg" alt="Two states of the chat: a queued message while connecting, and a failed connection with a Retry button and the message still queued" loading="lazy"></picture></a>
         <figcaption>A message queued while connecting, then a failed connection: the message is kept and Retry is offered.</figcaption>
       </figure>
+
+      <div class="case-block">
+        <span class="eyebrow">After the build</span>
+        <h3>Checking the build against the design</h3>
+        <p>After the first frontend build, I listed the changes needed to match the design:</p>
+        <ul>
+          <li>The Beta label looked clickable, so it gets restyled to match the design.</li>
+          <li>The main menu opened on hover. It now opens and closes with a toggle button.</li>
+          <li>The assistant panel gets a resize handle, as in the design.</li>
+          <li>Chat history is open by default when a file is expanded.</li>
+        </ul>
+      </div>
 
       <div class="case-block">
         <span class="eyebrow">How I worked</span>
