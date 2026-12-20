@@ -241,6 +241,22 @@ section { padding-block: 72px; }
 .reg .eyebrow { color: var(--accent); }
 .reg p { font-size: 0.93rem; color: var(--muted); }
 
+.cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.cmp { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 560px; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.cmp tr:last-child td { border-bottom: 0; }
+.cmp th { font-size: 0.8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.cmp td:first-child { font-weight: 600; }
+.cmp td.no { color: var(--muted); }
+@media (max-width: 639px) {
+  .cmp { min-width: 0; }
+  .cmp thead { display: none; }
+  .cmp tr { display: block; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .cmp tbody tr:last-child { border-bottom: 0; }
+  .cmp td { display: block; padding: 3px 0; border: 0; }
+  .cmp td.no::before { content: "Rejected: "; }
+  .cmp td:last-child::before { content: "Why: "; color: var(--muted); }
+}
 .case-block .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .tags li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; background: var(--surface); }
 
@@ -498,6 +514,7 @@ nav a.is-current { color: var(--ink); }
             <li>A deliberately small first version</li>
           </ul>
           <figure class="shot"><a href="images/seedsoft-ai-report.jpg" target="_blank" rel="noopener"><img src="images/seedsoft-ai-report.jpg" alt="SeedSoft AI assistant beside a yield summary report it created from trial data, with a chart and results table" loading="lazy"></a><figcaption>The assistant turns trial data into a report the team can read and download. Example data.</figcaption></figure>
+          <a class="more" href="#ai-assistant">Read the case study</a>
         </article>
 
         <article class="card">
@@ -643,6 +660,117 @@ nav a.is-current { color: var(--ink); }
     </div>
   </section>
 
+
+
+  <section id="ai-assistant" class="band">
+    <div class="wrap case">
+      <div class="case-intro">
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="eyebrow">Case study · SeedSoft</span>
+          <h2>An AI assistant people can check</h2>
+          <p class="lede">SeedSoft is a Swiss B2B platform where seed companies manage varieties, field trials and observations. I designed its AI assistant: it answers questions from the company's own trial data, creates reports and tables, and shows what it used for every answer.</p>
+        </div>
+        <dl class="facts">
+          <dt>Role</dt><dd>Product Designer</dd>
+          <dt>Year</dt><dd>2026</dd>
+          <dt>Status</dt><dd><span class="status s-progress">In development</span></dd>
+          <dt>Methods</dt><dd>Review of the first chat version, design principles, three rounds of HTML prototypes and Figma, a design spec for Product, Frontend, Backend and QA</dd>
+          <dt>Scope</dt><dd>Assistant panel, expanded workspace, chat history, generated files, connection and error states</dd>
+        </dl>
+      </div>
+
+      <div class="case-block">
+        <span class="eyebrow">The problem</span>
+        <h3>The first chat hid the data people were asking about</h3>
+        <p>The redesign started from a review of the first version of the chat. Each finding became a requirement:</p>
+        <ul>
+          <li><strong>The chat covered the whole page.</strong> The trial or variety in question disappeared behind it.</li>
+          <li><strong>Sessions ended after 7 minutes of inactivity.</strong> After that, people had to refresh and start a new conversation.</li>
+          <li><strong>Nothing showed which data the AI used.</strong> Answers couldn't be checked, so they couldn't be trusted.</li>
+          <li><strong>Generated reports had nowhere to live.</strong> There was no way to review or reopen them.</li>
+        </ul>
+      </div>
+
+      <div class="case-block">
+        <span class="eyebrow">Principles</span>
+        <h3>Four rules for every decision</h3>
+        <ul>
+          <li><strong>The page stays visible.</strong> The assistant sits beside the user's data, not on top of it.</li>
+          <li><strong>Show what the AI uses.</strong> The data behind every answer is recorded with the answer.</li>
+          <li><strong>The user controls the scope.</strong> The assistant never switches to other data on its own.</li>
+          <li><strong>Nothing is lost silently.</strong> Closing, navigating and reloading keep chats and files.</li>
+        </ul>
+      </div>
+
+      <figure class="shot">
+        <a href="images/ai-panel.jpg" target="_blank" rel="noopener"><img src="images/ai-panel.jpg" alt="SeedSoft assistant open as a panel beside a trial page, with an answer, a generated report and a table file" loading="lazy"></a>
+        <figcaption>The assistant opens beside the trial, so the data stays in view. From my working prototype, example data.</figcaption>
+      </figure>
+
+      <div class="case-block">
+        <span class="eyebrow">Trust</span>
+        <h3>Every answer shows its work</h3>
+        <p>The assistant never answers without SeedSoft data behind it. Each answer has a short list of the steps it took, such as which trial it read, how many plots, and which observations it pulled. Anyone can open it and check before they rely on the result. Reports and tables open next to the chat, so the answer and the evidence are on one screen.</p>
+      </div>
+
+      <figure class="shot">
+        <a href="images/ai-workspace.jpg" target="_blank" rel="noopener"><img src="images/ai-workspace.jpg" alt="Expanded assistant workspace with chat history, an answer with its steps opened, and a yield report with a chart beside it" loading="lazy"></a>
+        <figcaption>The expanded workspace: chat history, an answer with its steps opened, and the report it wrote. Example data.</figcaption>
+      </figure>
+
+      <div class="case-block" style="max-width:none">
+        <span class="eyebrow">Decisions</span>
+        <h3>What I chose, and what I rejected</h3>
+        <div class="cmp-wrap">
+          <table class="cmp">
+            <thead><tr><th>Decision</th><th>Rejected</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Panel beside the page; the main menu shrinks to icons</td><td class="no">A floating panel docked on the right</td><td>The page is never covered, and the assistant reads as part of SeedSoft</td></tr>
+              <tr><td>History as a full-height view with search</td><td class="no">A small pop-up limited to 8 chats</td><td>Unlimited, searchable, and the page stays visible</td></tr>
+              <tr><td>No session timeout</td><td class="no">The 7-minute timeout of the first version</td><td>No lost work</td></tr>
+              <tr><td>Regenerate only on the latest answer</td><td class="no">Regenerate on any answer</td><td>Older answers stay a stable record</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="case-block">
+        <span class="eyebrow">Scope</span>
+        <h3>A deliberately small first version</h3>
+        <p>The full workspace was designed first. Then I cut it down so the first release could ship sooner:</p>
+        <ul>
+          <li>No suggested prompts yet. The empty state simply invites people to ask about their data.</li>
+          <li>Generated files can be viewed and downloaded, but not renamed or edited.</li>
+          <li>Sharing is a read-only internal link for colleagues. No public links.</li>
+          <li>Image results only get "Add to chat". I stopped improving that feature and kept it for later versions.</li>
+          <li>Chats from the earlier version stay available to read, marked as view-only.</li>
+        </ul>
+      </div>
+
+      <div class="case-block">
+        <span class="eyebrow">Edge cases</span>
+        <h3>Designing for a slow connection</h3>
+        <p>The assistant usually connects in 3 to 4 seconds and times out after 15. People can still type right away: a message sent while connecting is queued and marked "Sending when ready". If the connection fails, the message stays queued, the chat offers Retry, and the message is sent automatically once the connection is back. A question is never lost.</p>
+      </div>
+
+      <figure class="shot">
+        <a href="images/ai-connection.jpg" target="_blank" rel="noopener"><picture><source media="(max-width: 639px)" srcset="images/ai-connection-tall.jpg"><img src="images/ai-connection.jpg" alt="Two states of the chat: a queued message while connecting, and a failed connection with a Retry button and the message still queued" loading="lazy"></picture></a>
+        <figcaption>A message queued while connecting, then a failed connection: the message is kept and Retry is offered.</figcaption>
+      </figure>
+
+      <div class="case-block">
+        <span class="eyebrow">How I worked</span>
+        <h3>Prototype first, decisions in writing</h3>
+        <ul>
+          <li>A working HTML prototype that anyone on the team can click through before anything is built.</li>
+          <li>Two prototype versions: a private one for new ideas, and a shared one with only approved designs, so it's always clear which designs are approved.</li>
+          <li>A design spec organized by team, so Product, Frontend, Backend and QA each know what to check.</li>
+          <li>For each task, a knowledge-base article with the process, benchmarks, rejected ideas and improvements for later versions.</li>
+          <li>Testing the AI's answers is our QA team's job. Mine is the experience and every state around it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section id="approach">
     <div class="wrap">
