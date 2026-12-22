@@ -457,8 +457,8 @@ nav a.is-current { color: var(--ink); }
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">Selected work</span>
-        <h2>Shipped and in development</h2>
-        <p class="lede">Grouped by where I did the work. Every project shows its real status: shipped means real people use it today.</p>
+        <h2>Selected projects</h2>
+        <p class="lede">Grouped by where I did the work. The SeedSoft and Nobaan work is shipped, and each case study shows what I decided and why.</p>
       </div>
 
       <div class="chapter" id="seedsoft">
@@ -493,24 +493,25 @@ nav a.is-current { color: var(--ink); }
         </article>
 
         <article class="card">
-          <div class="card-top"><span class="org">CRM integrations</span><span class="status s-progress">In development</span></div>
+          <div class="card-top"><span class="org">CRM integrations</span><span class="status s-shipped">Shipped</span></div>
           <h3>Self-service CRM integrations that admins can trust</h3>
           <p>An integration framework, starting with a HubSpot pilot, that lets business admins sync CRM data without breaking it. Every change is previewed before it is written.</p>
           <ul>
-            <li>Development has started from the agreed design</li>
+            <li>Built from the agreed design and shipped, starting with the HubSpot pilot</li>
             <li>A shared list of design decisions and open questions, so misunderstandings surface before development</li>
           </ul>
           <figure class="shot"><a href="images/seedsoft-integration-dryrun.jpg" target="_blank" rel="noopener"><img src="images/seedsoft-integration-dryrun.jpg" alt="SeedSoft integration page after a dry run: run order, and a results summary of what each object pair would create, update or fail, with nothing written yet" loading="lazy"></a><figcaption>After a dry run: what would change, before anything is written. Example data.</figcaption></figure>
+          <a class="more" href="#hubspot">Read the case study</a>
         </article>
 
         <article class="card">
-          <div class="card-top"><span class="org">AI features</span><span class="status s-progress">In development</span></div>
+          <div class="card-top"><span class="org">AI features</span><span class="status s-shipped">Shipped</span></div>
           <h3>An AI assistant that answers from a company's own data</h3>
           <p>An assistant that answers questions from a company's trial data and shows which records each answer used. It never answers without the company's data behind it.</p>
           <ul>
-            <li>Three rounds of iteration</li>
-            <li>Explored in a working HTML prototype and in Figma</li>
-            <li>A deliberately small first version</li>
+            <li>Live, and improving from real customer feedback</li>
+            <li>Three rounds of iteration in a working HTML prototype and in Figma</li>
+            <li>A deliberately small first version, built to grow</li>
           </ul>
           <figure class="shot"><a href="images/seedsoft-ai-report.jpg" target="_blank" rel="noopener"><img src="images/seedsoft-ai-report.jpg" alt="SeedSoft AI assistant beside a yield summary report it created from trial data, with a chart and results table" loading="lazy"></a><figcaption>The assistant turns trial data into a report the team can read and download. Example data.</figcaption></figure>
           <a class="more" href="#ai-assistant">Read the case study</a>
@@ -672,7 +673,7 @@ nav a.is-current { color: var(--ink); }
         <dl class="facts">
           <dt>Role</dt><dd>Product Designer</dd>
           <dt>Year</dt><dd>2026</dd>
-          <dt>Status</dt><dd><span class="status s-progress">In development</span></dd>
+          <dt>Status</dt><dd><span class="status s-shipped">Shipped</span> and improving</dd>
           <dt>Methods</dt><dd>Review of the first chat version, design principles, three rounds of HTML prototypes and Figma, a design spec for Product, Frontend, Backend and QA</dd>
           <dt>Scope</dt><dd>Assistant panel, expanded workspace, chat history, generated files, connection and error states</dd>
         </dl>
@@ -753,7 +754,7 @@ nav a.is-current { color: var(--ink); }
           <li>No suggested prompts yet. The empty state simply invites people to ask about their data.</li>
           <li>Generated files can be viewed and downloaded, but not renamed or edited.</li>
           <li>Sharing is a read-only internal link for signed-in colleagues, and their access rules still apply. No public links.</li>
-          <li>Image results only get "Add to chat". I stopped improving that feature and kept it for later versions.</li>
+          <li>Image results started with only "Add to chat", so the first release could ship sooner.</li>
           <li>Chats from the earlier version stay available to read, marked as view-only.</li>
         </ul>
       </div>
@@ -783,6 +784,12 @@ nav a.is-current { color: var(--ink); }
       </div>
 
       <div class="case-block">
+        <span class="eyebrow">After launch</span>
+        <h3>Live, and growing from real use</h3>
+        <p>The assistant is now live. Since launch, real customer problems have driven some of the improvements, for example how image results work and the connection behavior described above. It keeps improving, and the plan is for it to become a much bigger part of SeedSoft.</p>
+      </div>
+
+      <div class="case-block">
         <span class="eyebrow">How I worked</span>
         <h3>Prototype first, decisions in writing</h3>
         <ul>
@@ -791,6 +798,110 @@ nav a.is-current { color: var(--ink); }
           <li>A design spec organized by team, so Product, Frontend, Backend and QA each know what to check.</li>
           <li>For each task, a knowledge-base article with the process, benchmarks, rejected ideas and improvements for later versions.</li>
           <li>Testing the AI's answers is our QA team's job. Mine is the experience and every state around it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="hubspot">
+    <div class="wrap case">
+      <div class="case-intro">
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="eyebrow">Case study · SeedSoft</span>
+          <h2>CRM integrations admins can trust</h2>
+          <p class="lede">SeedSoft's integrations module lets a company's admin connect an external system, starting with HubSpot, and keep CRM data and SeedSoft data in step without a developer. I designed the module: connections, object pairs, field mapping, dry and live runs, run states and record links.</p>
+        </div>
+        <dl class="facts">
+          <dt>Role</dt><dd>Product Designer</dd>
+          <dt>Year</dt><dd>2026</dd>
+          <dt>Status</dt><dd><span class="status s-shipped">Shipped</span></dd>
+          <dt>Methods</dt><dd>Requirements review, a decision log with open questions, flows and states in Figma, a final review round of all frames</dd>
+          <dt>Scope</dt><dd>HubSpot pilot: Companies to Organizations, Contacts to Persons</dd>
+        </dl>
+      </div>
+
+      <div class="case-block">
+        <span class="eyebrow">The problem</span>
+        <h3>A wrong mapping breaks data in two systems</h3>
+        <p>An integration writes into a company's CRM and into its SeedSoft data. One wrong mapping can create duplicate organizations or overwrite values on both sides. The admins who set it up are business users, not developers.</p>
+        <p>On top of that, the requirements, an early engineering demo and the first design didn't always agree. For example, the first design ran each object separately, while the requirements ran the whole integration at once.</p>
+      </div>
+
+      <div class="case-block">
+        <span class="eyebrow">Approach</span>
+        <h3>Decisions in writing before details in Figma</h3>
+        <p>Before the detailed UI, I started a shared document of design decisions and open questions for Product, Backend and Frontend:</p>
+        <ul>
+          <li><strong>Confirmed decisions</strong>, each with its source and date.</li>
+          <li><strong>Open questions</strong> with a priority, the possible options, and what goes wrong if nobody answers.</li>
+          <li><strong>Where the requirements, the design and the build disagree</strong>, side by side.</li>
+          <li><strong>A change log</strong> with the frames each change touches and how much rework it may cause.</li>
+        </ul>
+        <p>One rule kept it trustworthy: a new decision updates the document, and earlier decisions are never silently removed. It has grown to version 0.7 alongside the design, and the module was built from the agreed version.</p>
+      </div>
+
+      <div class="case-block">
+        <span class="eyebrow">Trust</span>
+        <h3>See every change before it is written</h3>
+        <p>A dry run checks the whole integration and reports, for each object pair, how many records would be created, updated or linked, how many would fail and how many need review. Nothing is written. The live run stays off until a dry run of the current mapping has passed, and a mapping change makes the old dry run out of date.</p>
+      </div>
+
+      <figure class="shot">
+        <a href="images/hub-dryrun.jpg" target="_blank" rel="noopener"><img src="images/hub-dryrun.jpg" alt="Integration page after a dry run: status card, run order, and a results summary of what each object pair would create, update, link or fail, with nothing written" loading="lazy"></a>
+        <figcaption>After a dry run: 8 records would fail, but the live run is still allowed, because single failed records are retried and don't stop a run. Example data.</figcaption>
+      </figure>
+
+      <div class="case-block" style="max-width:none">
+        <span class="eyebrow">Decisions</span>
+        <h3>What we chose, and what we rejected</h3>
+        <div class="cmp-wrap">
+          <table class="cmp">
+            <thead><tr><th>Decision</th><th>Rejected</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>One dry run and one live run for the whole integration</td><td class="no" data-label="Rejected">A separate run for each object pair</td><td data-label="Why">Matches the requirements: an admin runs an integration, not one object</td></tr>
+              <tr><td>The system sets the run order; admins can change it only within safe limits</td><td class="no" data-label="Rejected">A free manual order</td><td data-label="Why">An order like Persons before Organizations would fail, so it can't be saved</td></tr>
+              <tr><td>A saved mapping with no dry run shows "Never run"</td><td class="no" data-label="Rejected">Showing Success</td><td data-label="Why">Success would suggest a check that never happened</td></tr>
+              <tr><td>A connection can't be deleted while an integration uses it</td><td class="no" data-label="Rejected">A warning that still allowed deletion</td><td data-label="Why">Integrations, links and history stay intact</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="case-block">
+        <span class="eyebrow">States</span>
+        <h3>One state, shown the same everywhere</h3>
+        <p>After the backend started sending a state for each object pair, I proposed how it is shown. Each pair has one badge, and the badge, the status card and the results summary all read the same state, so they never disagree. Red means the pair can't run. Amber means some records need a look, but nothing is blocked. A single failing record never makes a run "Failed": the pair shows "Has failures" and the live run stays available.</p>
+        <p>The badges and their texts went into a list for translation, so the developer maps each code from the backend to one text and never shows a raw code.</p>
+      </div>
+
+      <figure class="shot">
+        <a href="images/hub-badges.jpg" target="_blank" rel="noopener"><img src="images/hub-badges.jpg" alt="Table of the ten pair badges, from Never run to Needs attention, with when each is shown, its detail text and whether the live run is available" loading="lazy"></a>
+        <figcaption>Ten pair badges: when each one shows, its detail text, and what it means for the live run.</figcaption>
+      </figure>
+
+      <div class="case-block">
+        <span class="eyebrow">Edge cases</span>
+        <h3>Explaining what will happen, not just stopping</h3>
+        <ul>
+          <li><strong>A run order that stops working.</strong> A mapping change can make a saved manual order invalid. The page names the pair that needs to run first, turns both runs off, and offers to reset the order to automatic.</li>
+          <li><strong>Unlinking a shared record.</strong> Record links are shared by every mapping of the same objects. Before unlinking, the dialog lists the other mappings that use the link and explains that the next run may create a second organization.</li>
+          <li><strong>Mapping methods that don't fit.</strong> Copy and value maps stay in the field grid. Constant, default when empty, reference, combine and format open a small dialog, and methods that don't fit the field types are disabled with the reason.</li>
+          <li><strong>Data flowing both ways.</strong> Each pair is an import, an export or a sync. In a sync, each field row shows whether it flows both ways or only one way, and why.</li>
+        </ul>
+      </div>
+
+      <figure class="shot"><a href="images/hub-order.jpg" target="_blank" rel="noopener"><img src="images/hub-order.jpg" alt="Run order with an error: the saved manual order is no longer valid, with the pair that must run first named, and Reset to automatic" loading="lazy"></a><figcaption>A saved order that no longer works, with a way back to automatic.</figcaption></figure>
+      <figure class="shot" style="max-width:620px;margin-inline:auto"><a href="images/hub-unlink.jpg" target="_blank" rel="noopener"><img src="images/hub-unlink.jpg" alt="Unlink dialog that lists two other mappings using the same link and explains that a second organization may be created" loading="lazy"></a><figcaption>Unlinking names everything it affects. Example data.</figcaption></figure>
+
+      <div class="case-block">
+        <span class="eyebrow">Next</span>
+        <h3>What comes next</h3>
+        <p>The module is built to grow beyond the HubSpot pilot. Writing the open questions down made it clear what the next milestones need to answer, for example:</p>
+        <ul>
+          <li>How long dry-run and live-run results are kept.</li>
+          <li>Exactly what counts as a pair that "cannot run" and stops the whole integration.</li>
+          <li>How some mapping methods behave in an export or a sync.</li>
         </ul>
       </div>
     </div>
