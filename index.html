@@ -269,6 +269,8 @@ section { padding-block: 72px; }
 .chapter-intro { color: var(--muted); max-width: 44rem; }
 .stack { display: grid; gap: 20px; align-content: start; min-width: 0; }
 .small-grid.one { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .small-grid.two { grid-template-columns: repeat(2, 1fr); } }
+.cmp .who { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
 .small-grid { display: grid; gap: 16px; }
 @media (min-width: 760px) { .small-grid { grid-template-columns: repeat(3, 1fr); } }
 .small { border-top: 2px solid var(--ink); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
@@ -457,8 +459,8 @@ nav a.is-current { color: var(--ink); }
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">Selected work</span>
-        <h2>Shipped work</h2>
-        <p class="lede">Grouped by where I did the work. Every project here is built and shipped, and each case study shows what I decided and why.</p>
+        <h2>Selected projects</h2>
+        <p class="lede">Grouped by where I did the work. The SeedSoft and Nobaan work is shipped, and each case study shows what I decided and why.</p>
       </div>
 
       <div class="chapter" id="seedsoft">
@@ -487,7 +489,7 @@ nav a.is-current { color: var(--ink); }
           <ul>
             <li>Fallback values show which language they come from, so users aren't misled</li>
             <li>Export got its own language setting, separate from the active language</li>
-            <li>Validated with interactive prototypes and A/B tests before release</li>
+            <li>The first decision: I compared a language dropdown, a language switcher and language chips, and chose an expandable section. Translating is an editing task, and chips cost one extra click per language</li>
           </ul>
           <a class="more" href="https://www.linkedin.com/pulse/when-translate-ui-isnt-enough-designing-localization-enterprise-2dgaf/" target="_blank" rel="noopener">Read my article about it</a>
         </article>
@@ -497,8 +499,10 @@ nav a.is-current { color: var(--ink); }
           <h3>Self-service CRM integrations that admins can trust</h3>
           <p>An integration framework, starting with a HubSpot pilot, that lets business admins sync CRM data without breaking it. Every change is previewed before it is written.</p>
           <ul>
-            <li>Built from the agreed design and shipped, starting with the HubSpot pilot</li>
-            <li>A shared list of design decisions and open questions, so misunderstandings surface before development</li>
+            <li>I led the design end to end, from the requirements review to the run states</li>
+            <li>Cut the settings above the field mapping from nine to one</li>
+            <li>A shared list of design decisions and open questions caught a conflict with the requirements before it was built</li>
+            <li>In production since November; the first customer pilot is next</li>
           </ul>
           <figure class="shot"><a href="images/seedsoft-integration-dryrun.jpg" target="_blank" rel="noopener"><img src="images/seedsoft-integration-dryrun.jpg" alt="SeedSoft integration page after a dry run: run order, and a results summary of what each object pair would create, update or fail, with nothing written yet" loading="lazy"></a><figcaption>After a dry run: what would change, before anything is written. Example data.</figcaption></figure>
           <a class="more" href="#hubspot">Read the case study</a>
@@ -530,11 +534,16 @@ nav a.is-current { color: var(--ink); }
           <figure class="shot"><a href="images/seedsoft-weather.jpg" target="_blank" rel="noopener"><img src="images/seedsoft-weather.jpg" alt="Two SeedSoft weather charts on the same 50-day range: daily temperature range with a weather-condition strip showing clear, rainy and thunderstorm days, and daily wind speed range" loading="lazy"></a><figcaption>Temperature and wind on one shared range. The strip under temperature shows clear, rainy and thunderstorm days.</figcaption></figure>
         </article>
         </div>
-          <div class="small-grid one">
+          <div class="small-grid two">
             <article class="small">
               <span class="meta">Shipped</span>
               <h3>A data-dense trial table</h3>
-              <p>The interaction model for observation traits: clear states for empty, filled and active values, attachments and permissions.</p>
+              <p>I redesigned how every trait cell works in the trial table: numbers, dates, text, single-select, and multi-select with images. Editable cells are easy to tell apart and to reach, with clear states for empty, filled and active values, attachments and permissions, and one interaction model across all of them.</p>
+            </article>
+            <article class="small">
+              <span class="meta">Research</span>
+              <h3>Using behavioral data without fooling myself</h3>
+              <p>Before reading any metric in Microsoft Clarity, I separated real customer traffic from internal and test traffic, and that alone changed the picture. I checked heatmap signals against session recordings: two "problems" turned out to be a sampling artefact and normal use, and one was real, minor friction when entering past dates. Clarity can't tell whether a multi-step task was completed, so I asked for a tracking event before doing more research.</p>
             </article>
           </div>
       </div>
@@ -774,19 +783,15 @@ nav a.is-current { color: var(--ink); }
       <div class="case-block">
         <span class="eyebrow">After the build</span>
         <h3>Checking the build against the design</h3>
-        <p>After the first frontend build, I listed the changes needed to match the design:</p>
-        <ul>
-          <li>The Beta label looked clickable, so it gets restyled to match the design.</li>
-          <li>The main menu opened on hover. It now opens and closes with a toggle button.</li>
-          <li>The assistant panel gets a resize handle, as in the design.</li>
-          <li>Chat history is open by default when a file is expanded.</li>
-        </ul>
+        <p>After the first frontend build, I reviewed it against the design and turned the differences into four frontend tasks, from a Beta label that looked clickable to a panel that needed its resize handle.</p>
       </div>
 
       <div class="case-block">
         <span class="eyebrow">After launch</span>
         <h3>Live, and growing from real use</h3>
         <p>The assistant is now live. Since launch, real customer problems have driven some of the improvements, for example how image results work and the connection behavior described above. It keeps improving, and the plan is for it to become a much bigger part of SeedSoft.</p>
+        <p>Since launch, users at customer companies have come back to it week after week.</p>
+        <p><strong>From a customer problem to production in two weeks.</strong> Image results came from a real customer need. I started the design on 6 December, and it was in production on 21 December.</p>
       </div>
 
       <div class="case-block">
@@ -797,7 +802,6 @@ nav a.is-current { color: var(--ink); }
           <li>Two prototype versions: a private one for new ideas, and a shared one with only approved designs, so it's always clear which designs are approved.</li>
           <li>A design spec organized by team, so Product, Frontend, Backend and QA each know what to check.</li>
           <li>For each task, a knowledge-base article with the process, benchmarks, rejected ideas and improvements for later versions.</li>
-          <li>Testing the AI's answers is our QA team's job. Mine is the experience and every state around it.</li>
         </ul>
       </div>
     </div>
@@ -810,13 +814,14 @@ nav a.is-current { color: var(--ink); }
         <div class="sec-head" style="margin-bottom:0">
           <span class="eyebrow">Case study · SeedSoft</span>
           <h2>CRM integrations admins can trust</h2>
-          <p class="lede">SeedSoft's integrations module lets a company's admin connect an external system, starting with HubSpot, and keep CRM data and SeedSoft data in step without a developer. I designed the module: connections, object pairs, field mapping, dry and live runs, run states and record links.</p>
+          <p class="lede">SeedSoft's integrations module lets a company's admin connect an external system, starting with HubSpot, and keep CRM data and SeedSoft data in step without a developer. I led its design end to end: connections, object pairs, field mapping, dry and live runs, run states and record links.</p>
         </div>
         <dl class="facts">
           <dt>Role</dt><dd>Product Designer</dd>
-          <dt>Year</dt><dd>2026</dd>
-          <dt>Status</dt><dd><span class="status s-shipped">Shipped</span></dd>
-          <dt>Methods</dt><dd>Requirements review, a decision log with open questions, flows and states in Figma, a final review round of all frames</dd>
+          <dt>Timeline</dt><dd>Four weeks of design, October to November 2026</dd>
+          <dt>Team</dt><dd>A product manager, four developers and the business side</dd>
+          <dt>Status</dt><dd><span class="status s-shipped">Shipped</span> · first customer pilot next</dd>
+          <dt>Methods</dt><dd>Requirements review, a decision log with open questions, a hands-on test of a competitor, flows and states in Figma, a final review round of all frames</dd>
           <dt>Scope</dt><dd>HubSpot pilot: Companies to Organizations, Contacts to Persons</dd>
         </dl>
       </div>
@@ -825,7 +830,9 @@ nav a.is-current { color: var(--ink); }
         <span class="eyebrow">The problem</span>
         <h3>A wrong mapping breaks data in two systems</h3>
         <p>An integration writes into a company's CRM and into its SeedSoft data. One wrong mapping can create duplicate organizations or overwrite values on both sides. The admins who set it up are business users, not developers.</p>
+        <p>The first working prototype proved the engine, but it was built for engineers. To set up a single sync, an admin would have needed to understand all four of its layers: the connection, the integration, the object pair and the field mapping.</p>
         <p>On top of that, the requirements, an early engineering demo and the first design didn't always agree. For example, the first design ran each object separately, while the requirements ran the whole integration at once.</p>
+        <p><strong>The question I worked from:</strong> how might admins who aren't developers connect any external system and sync business-critical data with confidence, without understanding the engine underneath?</p>
       </div>
 
       <div class="case-block">
@@ -839,7 +846,36 @@ nav a.is-current { color: var(--ink); }
           <li><strong>A change log</strong> with the frames each change touches and how much rework it may cause.</li>
         </ul>
         <p>One rule kept it trustworthy: a new decision updates the document, and earlier decisions are never silently removed. It has grown to version 0.7 alongside the design, and the module was built from the agreed version.</p>
+        <p><strong>What the log caught.</strong> A new rule said the integration stops when one pair cannot run. The requirements said a failing record never stops a run. Both could be true only if "cannot run" meant a block on the whole pair. Writing that question down is why the state model below never turns a single failed record into a failed run.</p>
       </div>
+
+      <div class="case-block">
+        <span class="eyebrow">Structure</span>
+        <h3>Designed for systems that don't exist yet</h3>
+        <p>The pilot used one CRM over one protocol, but the product will connect more systems, each with its own way in. So I built the structure around that:</p>
+        <ul>
+          <li><strong>Access is separate from what syncs.</strong> A connection holds the access: the system, how data is transferred, authentication and a test. An integration defines what syncs. One connection can serve several integrations, so an expired credential is fixed once, in one place.</li>
+          <li><strong>One connection form for any system.</strong> The form follows a chain: system, then transfer method, then authentication method, then only the fields that apply. A new system plugs into the same form without a redesign. The trade-off: changing the transfer method later clears the authentication, so a warning lists the affected integrations and the connection goes back to draft until it is tested again.</li>
+          <li><strong>One place for each job.</strong> Object pairs could be managed in several places, so admins couldn't tell where to make a change. Now the integrations list is for the overview, the integration form is for adding and ordering pairs, and the Mappings tab is for mapping fields. The same structure works with 2 pairs or 20.</li>
+        </ul>
+      </div>
+
+      <figure class="shot"><a href="images/hub-auth.jpg" target="_blank" rel="noopener"><img src="images/hub-auth.jpg" alt="Four versions of the connection form, one per authentication method: access token for the pilot, and API key, username and password, and sign-in as examples. Each shows only the fields that method needs" loading="lazy"></a><figcaption>One form, only the fields each authentication method needs. The access token is the pilot; the others show how the next systems plug in.</figcaption></figure>
+
+      <div class="case-block">
+        <span class="eyebrow">Simplify</span>
+        <h3>Let the system decide what admins don't need to</h3>
+        <p>The mapping page asked admins to set nine things, from match keys and run order to scope and record creation, before they could map a single field. With the product manager, I went through every setting with one question: does the admin need to decide this, or can the system handle it safely?</p>
+        <ul>
+          <li>Nine settings above the fields became one: the default conflict rule.</li>
+          <li>Validation became one line that links to the rows that need fixing.</li>
+          <li>The page got about a quarter shorter, and the fields come first.</li>
+        </ul>
+        <p>The trade-off is less control for power users. When the system can't decide, the dry run shows the reason, so admins are never left guessing.</p>
+      </div>
+
+      <figure class="shot"><a href="images/hub-before.jpg" target="_blank" rel="noopener"><img src="images/hub-before.jpg" alt="Before: the mapping page with nine numbered settings and a validation box above the field table" loading="lazy"></a><figcaption>Before: nine settings and a validation box above the fields. Example data.</figcaption></figure>
+      <figure class="shot"><a href="images/hub-after.jpg" target="_blank" rel="noopener"><img src="images/hub-after.jpg" alt="After: a pair selector, one line of validation with Show only issues, and the field table first" loading="lazy"></a><figcaption>After: a pair selector, one line of validation and the fields first. Example data.</figcaption></figure>
 
       <div class="case-block">
         <span class="eyebrow">Trust</span>
@@ -855,14 +891,17 @@ nav a.is-current { color: var(--ink); }
       <div class="case-block" style="max-width:none">
         <span class="eyebrow">Decisions</span>
         <h3>What we chose, and what we rejected</h3>
+        <p>Some of these decisions were mine. Others were team decisions that I designed. Each row says which.</p>
         <div class="cmp-wrap">
           <table class="cmp">
             <thead><tr><th>Decision</th><th>Rejected</th><th>Why</th></tr></thead>
             <tbody>
-              <tr><td>One dry run and one live run for the whole integration</td><td class="no" data-label="Rejected">A separate run for each object pair</td><td data-label="Why">Matches the requirements: an admin runs an integration, not one object</td></tr>
-              <tr><td>The system sets the run order; admins can change it only within safe limits</td><td class="no" data-label="Rejected">A free manual order</td><td data-label="Why">An order like Persons before Organizations would fail, so it can't be saved</td></tr>
-              <tr><td>A saved mapping with no dry run shows "Never run"</td><td class="no" data-label="Rejected">Showing Success</td><td data-label="Why">Success would suggest a check that never happened</td></tr>
-              <tr><td>A connection can't be deleted while an integration uses it</td><td class="no" data-label="Rejected">A warning that still allowed deletion</td><td data-label="Why">Integrations, links and history stay intact</td></tr>
+              <tr><td>One dry run and one live run for the whole integration<span class="who">Team decision</span></td><td class="no" data-label="Rejected">A separate run for each object pair</td><td data-label="Why">Matches the requirements: an admin runs an integration, not one object</td></tr>
+              <tr><td>The system sets the run order; admins can change it only within safe limits<span class="who">Team decision</span></td><td class="no" data-label="Rejected">A free manual order</td><td data-label="Why">An order like Persons before Organizations would fail, so it can't be saved</td></tr>
+              <tr><td>A saved mapping with no dry run shows "Never run"<span class="who">I raised it</span></td><td class="no" data-label="Rejected">Showing Success</td><td data-label="Why">Success would suggest a check that never happened</td></tr>
+              <tr><td>A connection can't be deleted while an integration uses it<span class="who">Team decision</span></td><td class="no" data-label="Rejected">A warning that still allowed deletion</td><td data-label="Why">Integrations, links and history stay intact</td></tr>
+              <tr><td>Value-map suggestions warn, they don't block<span class="who">I proposed it</span></td><td class="no" data-label="Rejected">Blocking until every suggestion is confirmed</td><td data-label="Why">An unconfirmed value already falls back to the no-match rule, and the preview says how many are unconfirmed before a live run</td></tr>
+              <tr><td>Design import, export and sync now; leave a paired import and export of the same objects for later<span class="who">I proposed it</span></td><td class="no" data-label="Rejected">Designing every combination for the pilot</td><td data-label="Why">A sync covers the same outcome in one mapping, and nothing in the pilot depends on it</td></tr>
             </tbody>
           </table>
         </div>
@@ -873,6 +912,7 @@ nav a.is-current { color: var(--ink); }
         <h3>One state, shown the same everywhere</h3>
         <p>After the backend started sending a state for each object pair, I proposed how it is shown. Each pair has one badge, and the badge, the status card and the results summary all read the same state, so they never disagree. Red means the pair can't run. Amber means some records need a look, but nothing is blocked. A single failing record never makes a run "Failed": the pair shows "Has failures" and the live run stays available.</p>
         <p>The badges and their texts went into a list for translation, so the developer maps each code from the backend to one text and never shows a raw code.</p>
+        <p><strong>Tested by real bugs.</strong> After the first build, QA found two confusing cases: a dry run with only a few failed records showed "Failed" for every pair, and a pair badge stayed "Never run" after a dry run. The fix was built on this state model.</p>
       </div>
 
       <figure class="shot">
@@ -895,6 +935,20 @@ nav a.is-current { color: var(--ink); }
       <figure class="shot" style="max-width:620px;margin-inline:auto"><a href="images/hub-unlink.jpg" target="_blank" rel="noopener"><img src="images/hub-unlink.jpg" alt="Unlink dialog that lists two other mappings using the same link and explains that a second organization may be created" loading="lazy"></a><figcaption>Unlinking names everything it affects. Example data.</figcaption></figure>
 
       <div class="case-block">
+        <span class="eyebrow">Beyond the pilot</span>
+        <h3>Designing for the next milestone, not only the pilot</h3>
+        <p>Many-to-one value maps work for an import but break in a two-way sync. I flagged this before the pilot was built, and the team agreed to store each map's cardinality from the start, so the sync milestone doesn't need a migration.</p>
+        <p><strong>Learning from a competitor.</strong> I tested Celigo's integration platform and its AI assistant hands-on. A run marked "Success" with four failed records, and an error panel that said "No open errors" while it was still loading, both misled me. The first shaped a rule here: a status never hides failures. The second became a proposed rule for the results screens: a loading state is never shown as empty.</p>
+      </div>
+
+      <div class="case-block">
+        <span class="eyebrow">Looking back</span>
+        <h3>What I learned, and what I'd do differently</h3>
+        <p>The most valuable work was removing things. Every setting we took away needed trust, and writing every decision down is what made that trust possible.</p>
+        <p>Next time, I'd test the four-layer model with two or three real admins before designing screens, and agree on success metrics at the start. With the first customer pilot next, setup time and failed runs are the measures to watch.</p>
+      </div>
+
+      <div class="case-block">
         <span class="eyebrow">Still open</span>
         <h3>What comes next</h3>
         <p>The module is built to grow beyond the HubSpot pilot. Writing the open questions down made it clear what the next milestones need to answer, for example:</p>
@@ -903,6 +957,7 @@ nav a.is-current { color: var(--ink); }
           <li>Exactly what counts as a pair that "cannot run" and stops the whole integration.</li>
           <li>How some mapping methods behave in an export or a sync.</li>
         </ul>
+        <p>The same engine is planned for more systems, such as other CRMs and file storage.</p>
       </div>
     </div>
   </section>
